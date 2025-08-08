@@ -1,0 +1,90 @@
+export const schemaDocumento = {
+  type: 'object',
+  properties: {
+    datosPersonales: {
+      type: 'object',
+      properties: {
+        unidadEducativa: { type: 'string' },
+        distritoEducativo: { type: 'string' },
+        departamento: { type: 'string' },
+        gestion: { type: 'string' },
+        anioEscolaridad: { type: 'string' },
+        maestro: { type: 'string' },
+        semana: { type: 'string' },
+        director: { type: 'string' },
+        mes: { type: 'string' },
+      },
+      required: [
+        'unidadEducativa',
+        'distritoEducativo',
+        'departamento',
+        'gestion',
+        'anioEscolaridad',
+        'maestro',
+        'semana',
+        'director',
+        'mes',
+      ],
+    },
+    tituloPSP: { type: 'string' },
+    actividadPSP: { type: 'string' },
+    actividadPCA: { type: 'string' },
+    contenidos: {
+      type: 'object',
+      properties: {
+        titulo: { type: 'string' },
+        subtemas: {
+          type: 'array',
+          items: { type: 'string' },
+        },
+      },
+      required: ['titulo', 'subtemas'],
+    },
+    objetivoHolistico: { type: 'string' },
+    orientacionesMetodologicas: {
+      type: 'object',
+      properties: {
+        practica: { type: 'array', items: { type: 'string' } },
+        teoria: { type: 'array', items: { type: 'string' } },
+        valoracion: { type: 'array', items: { type: 'string' } },
+        produccion: { type: 'array', items: { type: 'string' } },
+      },
+      required: ['practica', 'teoria', 'valoracion', 'produccion'],
+    },
+    criteriosEvaluacion: {
+      type: 'object',
+      properties: {
+        ser: { type: 'array', items: { type: 'string' } },
+        saber: { type: 'array', items: { type: 'string' } },
+        hacer: { type: 'array', items: { type: 'string' } },
+        decidir: { type: 'array', items: { type: 'string' } },
+      },
+      required: ['ser', 'saber', 'hacer', 'decidir'],
+    },
+    actividadesInclusion: {
+      type: 'array',
+      items: { type: 'string' },
+    },
+    recursos: {
+      type: 'array',
+      items: { type: 'string' },
+    },
+    producto: {
+      type: 'array',
+      items: { type: 'string' },
+    },
+  },
+  required: [
+    'datosPersonales',
+    'tituloPSP',
+    'actividadPSP',
+    'actividadPCA',
+    'contenidos',
+    'objetivoHolistico',
+    'orientacionesMetodologicas',
+    'criteriosEvaluacion',
+    'actividadesInclusion',
+    'recursos',
+    'producto',
+  ],
+};
